@@ -2,23 +2,24 @@
 Copy ONLY the files the site needs online into one folder you can upload
 (for example: drag the folder into https://app.netlify.com/drop).
 
-    python scripts/export_site.py          ->  _upload/kapageridis-site   (the real site, kapageridis.gr)
+    python scripts/export_site.py          ->  _upload/kapageridis-site   (the real site)
     python scripts/export_site.py --demo   ->  _upload/kapageridis-demo   (preview link, hidden from Google)
 
 How it works: it starts from every page (index.html, 404.html, <folder>/index.html),
 follows every local file those pages and their CSS use (src, href, srcset, poster,
-url(), @import, and https://kapageridis.gr/... addresses in meta tags and schema) and
+url(), @import, and the site's own https://... addresses in meta tags and schema) and
 copies just those, plus robots.txt and sitemap.xml. Source files stay out: scripts,
 data, templates, design notes, component previews, original JPG photos.
 Run `python scripts/build.py` first, so the pages are up to date.
 
 --demo: every page gets <meta name="robots" content="noindex, nofollow"> and a
 Netlify "_headers" file says the same, so Google does not list the temporary link
-before the real kapageridis.gr.
+before the real site.
 """
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import shutil
 import sys
@@ -27,7 +28,8 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_BASE = ROOT / "_upload"
-SITE_URL = "https://kapageridis.gr"
+# the domain lives only in data/business.json → "url"
+SITE_URL = json.loads((ROOT / "data" / "business.json").read_text(encoding="utf-8"))["url"].rstrip("/")
 SKIP_DIRS = {"design-system", "scripts", "data", "templates", ".claude", ".git", "node_modules", "_upload"}
 ALWAYS = ["robots.txt", "sitemap.xml"]
 NOT_LOCAL = ("http://", "https://", "//", "mailto:", "tel:", "viber:", "data:", "javascript:", "#")

@@ -31,4 +31,4 @@ Allow: /
 User-agent: Google-Extended
 Allow: /
 
-Sitemap: https://kapageridis.gr/sitemap.xml
+Sitemap: https://kapageridis-autobody.gr/sitemap.xml

@@ -7,7 +7,7 @@
   "owner": "Ιωάννης Καπαγερίδης",
   "foundingYear": "2010",
 
-  "url": "https://kapageridis.gr",
+  "url": "https://kapageridis-autobody.gr",
 
   "address": {
     "street": "Στέλιου Καζαντζίδη 30",
@@ -44,7 +44,7 @@
   },
 
   "reviews": {
-    "_readme": "Google reviews on the home page. apiKey: a Google Maps Platform browser key with 'Maps JavaScript API' + 'Places API (New)' enabled, restricted to https://kapageridis.gr/* (and http://localhost:8080/* for testing). Google returns at most 5 reviews. minRating: show only reviews with at least this many stars (1 = all).",
+    "_readme": "Google reviews on the home page. apiKey: a Google Maps Platform browser key with 'Maps JavaScript API' + 'Places API (New)' enabled, restricted to https://kapageridis-autobody.gr/* (and http://localhost:8080/* for testing). Google returns at most 5 reviews. minRating: show only reviews with at least this many stars (1 = all).",
     "apiKey": "",
     "minRating": 1
   },
