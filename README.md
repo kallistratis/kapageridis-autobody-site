@@ -27,7 +27,7 @@
   <img alt="Gemini" src="https://img.shields.io/badge/Google_Gemini-8E75B2?logo=googlegemini&logoColor=white">
   <img alt="Telegram" src="https://img.shields.io/badge/Telegram_Bot-26A5E4?logo=telegram&logoColor=white">
   <img alt="ffmpeg" src="https://img.shields.io/badge/ffmpeg-007808?logo=ffmpeg&logoColor=white">
-  <img alt="Netlify" src="https://img.shields.io/badge/Netlify-00C7B7?logo=netlify&logoColor=white">
+  <img alt="Cloudflare Pages" src="https://img.shields.io/badge/Cloudflare_Pages-F38020?logo=cloudflare&logoColor=white">
 </p>
 
 ---
@@ -105,7 +105,7 @@ flowchart LR
   P["pages with<br/>&lt;!-- biz:… --&gt; markers"] --> B
   B --> O["pages · JSON-LD<br/>sitemap.xml · robots.txt<br/>SEO checks"]
   O --> X["scripts/export_site.py"]
-  X --> U["_upload/kapageridis-site<br/>→ Netlify"]
+  X --> U["_upload/kapageridis-site<br/>→ Cloudflare Pages"]
 ```
 
 | Script | What it does |
@@ -123,14 +123,14 @@ This project was built end to end through **agentic AI development**. I did not 
 - **Testing:** ran the build, the SEO checks and a local server, then tested pages in a real browser: forms with mocked requests, holidays in the calendar, mobile and desktop screenshots.
 - **Media:** produced responsive WebP images with Pillow and seamless looping videos with ffmpeg, and blurred customers' number plates.
 - **Automations:** built the Google Apps Script receivers, the Make.com scenario blueprints and the Telegram message templates, and kept the privacy policy in step with them.
-- **Shipping:** handled Git, the Netlify configuration and this README, and checked for keys and personal data before every push.
+- **Shipping:** handled Git, the hosting configuration and this README, and checked for keys and personal data before every push.
 
 **My role** was product owner and reviewer:
 - set the goals and the client's requirements;
 - supplied the business details, photos and videos;
 - made the design and product decisions, such as replacing the AI photo estimate with an appointment calendar;
 - reviewed every result;
-- handled the accounts (Google, Make, Telegram, Netlify, GitHub).
+- handled the accounts (Google, Make, Telegram, Cloudflare, GitHub).
 
 ## Tech stack
 
@@ -141,7 +141,7 @@ This project was built end to end through **agentic AI development**. I did not 
 | SEO | schema.org JSON-LD · Open Graph · sitemap · generated `robots.txt` (search and AI crawlers) |
 | Privacy | Self-hosted Manrope font · Google Analytics 4 behind a consent banner (ads signals off) · generated privacy policy |
 | Automation | Google Apps Script · Google Sheets · Make.com · Telegram Bot API · v1: Google Drive, Google Gemini, Canvas image resizing |
-| Hosting &amp; workflow | Netlify · Git &amp; GitHub · Claude Code (agentic AI development) |
+| Hosting &amp; workflow | Cloudflare Pages · Git &amp; GitHub · Claude Code (agentic AI development) |
 
 ## Project structure
 
@@ -171,7 +171,7 @@ python scripts/export_site.py       # deployable folder: _upload/kapageridis-sit
 
 Change business details only in `data/business.json` and texts in `data/services.json` (English: `data/services.en.json`), then run the build.
 
-**Deploy:** every push to `main` is built and published by Netlify using [`netlify.toml`](netlify.toml) — the same two commands, plus security headers and cache rules.
+**Deploy:** every push to `main` is built and published by Cloudflare Pages with the same two commands; [`_redirects`](_redirects) and [`_headers`](_headers) add the redirects, security headers and cache rules.
 
 ## Credits
 

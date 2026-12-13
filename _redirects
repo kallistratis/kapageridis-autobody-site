@@ -1,0 +1,4 @@
+# Cloudflare Pages redirects (export_site.py copies this file into the published folder)
+# The old photo-estimate page became the appointment page
+/dorean-ektimisi    /rantevou/  301
+/dorean-ektimisi/*  /rantevou/  301
