@@ -450,12 +450,11 @@ def block_footer_copy() -> str:
         f' · <button class="footer-link-btn" type="button" data-consent-open>{t("cookies")}</button>'
         if GA4_ID else ""
     )
-    ids = f" · {legal_ids()}" if legal_ids() else ""
     return (
         '<div class="footer-bottom">\n'
         f'  <p class="footer-copy">© {TODAY.year} {esc(VALUES["name"])}. All rights reserved. '
         "Proudly serving Thessaloniki with precision and integrity.</p>\n"
-        f'  <p class="footer-legal"><a href="{href(PRIVACY_PATH)}">{t("privacy")}</a>{cookie_btn}{ids}</p>\n'
+        f'  <p class="footer-legal"><a href="{href(PRIVACY_PATH)}">{t("privacy")}</a>{cookie_btn}</p>\n'
         "</div>"
     )
 

@@ -85,7 +85,7 @@
   },
 
   "legal": {
-    "_readme": "Shown in the footer of every page, on the privacy pages and in the business schema (vatID / taxID). Then run: python scripts/build.py",
+    "_readme": "Shown only on the privacy pages (Greek and English) and in the business schema (vatID / taxID). Then run: python scripts/build.py",
     "vat": "802503701",
     "gemi": "177604904000"
   }
