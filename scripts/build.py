@@ -224,6 +224,7 @@ TEXT = {
         "mainMenu": "Κεντρικό μενού", "menu": "Μενού", "contact": "Επικοινωνία", "hours": "Ωράριο",
         "services": "Υπηρεσίες", "footerMenu": "Μενού", "footerMenuLabel": "Μενού στο κάτω μέρος",
         "privacy": "Πολιτική απορρήτου", "cookies": "Ρυθμίσεις cookies",
+        "vat": "ΑΦΜ", "gemi": "Αρ. ΓΕΜΗ",
         "phone": "Τηλέφωνο", "emailNote": "Στείλτε μας μήνυμα", "chatLabel": "Επικοινωνία: τηλέφωνο ή email",
         "consentTitle": "Cookies στατιστικών",
         "consentText": "Με το Google Analytics μετράμε πόσοι επισκέπτονται το site και ποιες σελίδες διαβάζουν, "
@@ -245,6 +246,7 @@ TEXT = {
         "mainMenu": "Main menu", "menu": "Menu", "contact": "Contact", "hours": "Opening hours",
         "services": "Services", "footerMenu": "Menu", "footerMenuLabel": "Footer menu",
         "privacy": "Privacy policy", "cookies": "Cookie settings",
+        "vat": "Tax ID (ΑΦΜ)", "gemi": "Business Registry (G.E.MI.) no.",
         "phone": "Phone", "emailNote": "Send us a message", "chatLabel": "Contact: phone or email",
         "consentTitle": "Statistics cookies",
         "consentText": "With Google Analytics we count how many people visit the site and which pages they read, "
@@ -264,6 +266,16 @@ TEXT = {
 
 def t(key: str):
     return TEXT[LANG][key]
+
+
+def legal_ids() -> str:
+    """'ΑΦΜ 802503701 · Αρ. ΓΕΜΗ 177604904000' from data/business.json → legal
+    (empty, or still a «[...]» placeholder = left out)."""
+    legal = DATA.get("legal", {})
+    return " · ".join(
+        f"{t(key)} {esc(legal[key])}" for key in ("vat", "gemi")
+        if legal.get(key) and not legal[key].startswith("[")
+    )
 
 
 def services_list() -> list[dict]:
@@ -316,6 +328,8 @@ def business_schema() -> dict:
         "priceRange": DATA["priceRange"],
         **({"foundingDate": DATA["foundingYear"]} if DATA.get("foundingYear") else {}),
         **({"founder": {"@type": "Person", "name": DATA["owner"]}} if DATA.get("owner") else {}),
+        **({"vatID": f"EL{DATA['legal']['vat']}", "taxID": DATA["legal"]["vat"]}
+           if DATA.get("legal", {}).get("vat", "[").isdigit() else {}),
         "sameAs": [DATA["maps"]["url"], DATA["instagram"]],
         # The services this shop offers; each @id matches the Service on its own page
         **({"hasOfferCatalog": {
@@ -436,11 +450,12 @@ def block_footer_copy() -> str:
         f' · <button class="footer-link-btn" type="button" data-consent-open>{t("cookies")}</button>'
         if GA4_ID else ""
     )
+    ids = f" · {legal_ids()}" if legal_ids() else ""
     return (
         '<div class="footer-bottom">\n'
         f'  <p class="footer-copy">© {TODAY.year} {esc(VALUES["name"])}. All rights reserved. '
         "Proudly serving Thessaloniki with precision and integrity.</p>\n"
-        f'  <p class="footer-legal"><a href="{href(PRIVACY_PATH)}">{t("privacy")}</a>{cookie_btn}</p>\n'
+        f'  <p class="footer-legal"><a href="{href(PRIVACY_PATH)}">{t("privacy")}</a>{cookie_btn}{ids}</p>\n'
         "</div>"
     )
 
@@ -819,7 +834,8 @@ def block_privacy_en() -> str:
     parts = [
         "<h2>Who we are</h2>",
         f'<p>The business responsible for your details is <strong lang="el">{esc(DATA["name"])}</strong> '
-        f"({esc(VALUES['name'])}), {esc(VALUES['address'])}. For anything about your details, contact us {contact}.</p>",
+        f"({esc(VALUES['name'])}), {esc(VALUES['address'])}"
+        f"{(', ' + legal_ids()) if legal_ids() else ''}. For anything about your details, contact us {contact}.</p>",
         "<h2>When you contact us</h2>",
         "<p>When you call or email us, we use what you give us (name, phone number, email, photos of the damage, "
         "details of the car) only to answer you, to give you an estimate and to carry out the repair. We do not sell it "
@@ -892,7 +908,8 @@ def block_privacy() -> str:
     parts = [
         "<h2>Ποιοι είμαστε</h2>",
         f"<p>Υπεύθυνος για τα στοιχεία σας είναι η επιχείρηση <strong>{esc(DATA['name'])}</strong>, "
-        f"{esc(a['full'])}. Για οτιδήποτε σχετικά με τα στοιχεία σας, επικοινωνήστε μαζί μας {contact}.</p>",
+        f"{esc(a['full'])}{(', ' + legal_ids()) if legal_ids() else ''}. "
+        f"Για οτιδήποτε σχετικά με τα στοιχεία σας, επικοινωνήστε μαζί μας {contact}.</p>",
         "<h2>Όταν επικοινωνείτε μαζί μας</h2>",
         "<p>Όταν μας καλείτε ή μας στέλνετε email, χρησιμοποιούμε όσα μας δίνετε "
         "(όνομα, τηλέφωνο, email, φωτογραφίες της ζημιάς, στοιχεία του αυτοκινήτου) μόνο για να σας απαντήσουμε, "
